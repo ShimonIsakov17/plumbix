@@ -1,0 +1,11 @@
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\bin\Debug\net8.0\plumbix_project.deps.json
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\bin\Debug\net8.0\plumbix_project.dll
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\bin\Debug\net8.0\plumbix_project.pdb
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.AssemblyInfoInputs.cache
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.AssemblyInfo.cs
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.csproj.CoreCompileInputs.cache
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.dll
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\refint\plumbix_project.dll
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\plumbix_project.pdb
+C:\Users\USER\source\repos\plumbix_project\plumbix_project\obj\Debug\net8.0\ref\plumbix_project.dll

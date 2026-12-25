@@ -1,0 +1,309 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USER\\source\\repos\\plumbix_project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\paymentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\paymentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\jobpartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\jobpartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\partviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\partviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\supplierviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\supplierviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\jobviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\jobviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\servicetypeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\servicetypeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\clientviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\clientviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\jobpart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\jobpart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\servicetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\servicetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|c:\\users\\user\\source\\repos\\plumbix_project\\plumbix_project\\plumbix_project.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8AEC5D6A-A093-4729-88B4-85D755BEFE03}|plumbix_project\\plumbix_project.csproj|solutionrelative:plumbix_project\\plumbix_project.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PaymentViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\PaymentViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\PaymentViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\PaymentViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\PaymentViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:46:11.639Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "JobPartViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\JobPartViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\JobPartViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\JobPartViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\JobPartViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:45:58.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PartViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\PartViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\PartViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\PartViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\PartViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:45:47.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SupplierViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\SupplierViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\SupplierViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\SupplierViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\SupplierViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA8AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:45:21.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "JobViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\JobViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\JobViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\JobViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\JobViewModel.cs",
+              "ViewState": "AQIAAAoAAAAAAAAAAAAxwCcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:45:10.454Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ServiceTypeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\ServiceTypeViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\ServiceTypeViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\ServiceTypeViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\ServiceTypeViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:44:56.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ClientViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\ClientViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\ClientViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\ClientViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\ClientViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:44:41.442Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UserViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\UserViewModel.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\ViewModels\\UserViewModel.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\ViewModels\\UserViewModel.cs",
+              "RelativeToolTip": "plumbix_project\\ViewModels\\UserViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:43:57.919Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "JobPart.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\JobPart.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\JobPart.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\JobPart.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\JobPart.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:41:40.339Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\User.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\User.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\User.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:28.94Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Supplier.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Supplier.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\Supplier.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Supplier.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\Supplier.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:28.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ServiceType.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\ServiceType.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\ServiceType.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\ServiceType.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\ServiceType.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:26.643Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Payment.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Payment.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\Payment.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Payment.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\Payment.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:25.967Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Part.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Part.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\Part.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Part.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\Part.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:25.404Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Job.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Job.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\Job.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Job.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\Job.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:24.778Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Client.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Client.cs",
+              "RelativeDocumentMoniker": "plumbix_project\\Models\\Client.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\Models\\Client.cs",
+              "RelativeToolTip": "plumbix_project\\Models\\Client.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T08:38:00.359Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "plumbix_project",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\plumbix_project.csproj",
+              "RelativeDocumentMoniker": "plumbix_project\\plumbix_project.csproj",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\plumbix_project\\plumbix_project\\plumbix_project.csproj",
+              "RelativeToolTip": "plumbix_project\\plumbix_project.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-25T08:37:28.383Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
