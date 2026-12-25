@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbix — כניסת צוות</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main>
+    <div class="auth-wrap">
+      <div class="card">
+        <h2 class="section-title">כניסת עובדים ומנהל</h2>
+        <p class="section-sub">הזן אימייל וסיסמה כדי להיכנס לאזור המתאים.</p>
+        <div id="login-msg"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">אימייל</label>
+            <input id="login-email" type="email" required placeholder="name@plumbix.co.il">
+          </div>
+          <div class="field">
+            <label for="login-pass">סיסמה</label>
+            <input id="login-pass" type="password" required placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">התחבר</button>
+        </form>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;">
+        <div class="muted">כניסה מהירה לבדיקה (דמו בצד לקוח בלבד):</div>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-outline" onclick="quickLogin('noa@plumbix.co.il')">כניסה כעובדת (נועה לוי — ללא כספים)</button>
+          <button type="button" class="btn btn-navy" onclick="quickLogin('dan@plumbix.co.il')">כניסה כמנהל (דן כהן — גישה מלאה)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderChrome("login");
+
+    function routeUser(user) {
+      setSession(user);
+      location.href = user.Role === "Manager" ? "admin.html" : "employee.html";
+    }
+
+    function quickLogin(email) {
+      const db = loadDb();
+      const user = db.Users.find(u => u.Email.toLowerCase() === email.toLowerCase());
+      if (user) routeUser(user);
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+      const db = loadDb();
+      const user = db.Users.find(u => u.Email.toLowerCase() === email);
+      if (!user || user.PasswordHash !== "demo-" + pass) {
+        showMsg("login-msg", "err", "אימייל או סיסמה שגויים. (במצב דמו הסיסמה למשתמשי הברירת מחדל: 123456)");
+        return;
+      }
+      routeUser(user);
+    });
+  </script>
+</body>
+</html>

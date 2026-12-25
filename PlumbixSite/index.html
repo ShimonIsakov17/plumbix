@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbix — שירותי אינסטלציה</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>שירותי אינסטלציה מקצועיים — הזמנה מהירה אונליין</h1>
+          <p>פתיחת סתימות, איתור ותיקון נזילות, התקנת כלים סניטריים וטיפול בדודי מים באזור המרכז והשפלה.</p>
+          <a href="#request" class="btn btn-amber">שלח קריאת שירות עכשיו</a>
+        </div>
+        <div class="hero-box">
+          <div style="font-size:0.9rem;color:#e2e8f0;">דמי הגעה שקופים</div>
+          <div class="fee" id="callout-fee">150 ₪</div>
+          <p>במידה והעבודה מתבצעת, דמי ההגעה מקוזזים במלואם ממחיר העבודה המוסכם.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2 class="section-title">השירותים שלנו</h2>
+        <p class="section-sub">בחר שירות כדי למלא את הטופס למטה במהירות.</p>
+        <div class="grid grid-4" id="services-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="request">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">שליחת קריאת שירות חדשה</h2>
+          <p class="section-sub">השאר פרטים ונחזור אליך לתיאום הגעה ותמחור. לא נדרש תשלום בטופס זה.</p>
+          <div id="request-msg"></div>
+          <form id="request-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="req-first">שם פרטי *</label>
+                <input id="req-first" required minlength="2" maxlength="50">
+              </div>
+              <div class="field">
+                <label for="req-last">שם משפחה *</label>
+                <input id="req-last" required minlength="2" maxlength="50">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="req-phone">טלפון (ישראלי) *</label>
+                <input id="req-phone" placeholder="050-1234567" required>
+              </div>
+              <div class="field">
+                <label for="req-address">כתובת לביצוע העבודה *</label>
+                <input id="req-address" required minlength="5" maxlength="200">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="req-service">סוג שירות *</label>
+                <select id="req-service" required></select>
+              </div>
+              <div class="field">
+                <label for="req-urgency">דחיפות *</label>
+                <select id="req-urgency" required>
+                  <option value="Low">נמוכה</option>
+                  <option value="Medium" selected>בינונית</option>
+                  <option value="High">גבוהה</option>
+                  <option value="Urgent">דחופה</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="req-desc">תיאור התקלה *</label>
+              <textarea id="req-desc" required minlength="5" maxlength="500" placeholder="תאר בקצרה את התקלה..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">שלח קריאה</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderChrome("home");
+    document.getElementById("callout-fee").textContent = STANDARD_CALLOUT_FEE + " ₪";
+
+    function renderServices() {
+      const db = loadDb();
+      const grid = document.getElementById("services-grid");
+      const sel = document.getElementById("req-service");
+      grid.innerHTML = db.ServiceTypes.map(s => `
+        <div class="service-card">
+          <h3>${esc(s.Name)}</h3>
+          <p>${esc(s.Description || "")}</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="pickService(${s.ServiceTypeId})">הזמן שירות זה</button>
+        </div>`).join("");
+      sel.innerHTML = db.ServiceTypes.map(s => `<option value="${s.ServiceTypeId}">${esc(s.Name)}</option>`).join("");
+    }
+
+    function pickService(id) {
+      document.getElementById("req-service").value = String(id);
+      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("req-first").focus({ preventScroll: true });
+    }
+
+    document.getElementById("request-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const first = document.getElementById("req-first").value.trim();
+      const last = document.getElementById("req-last").value.trim();
+      const phone = document.getElementById("req-phone").value.trim();
+      const address = document.getElementById("req-address").value.trim();
+      const serviceTypeId = Number(document.getElementById("req-service").value);
+      const urgency = document.getElementById("req-urgency").value;
+      const desc = document.getElementById("req-desc").value.trim();
+
+      if (!isValidPhone(phone)) {
+        showMsg("request-msg", "err", "נא להזין מספר טלפון ישראלי תקין (לדוגמה: 050-1234567).");
+        return;
+      }
+
+      const db = loadDb();
+      const norm = normalizePhone(phone);
+      let client = db.Clients.find(c => normalizePhone(c.Phone) === norm);
+      if (!client) {
+        client = { ClientId: nextId(db.Clients, "ClientId"), FirstName: first, LastName: last, Phone: phone, Address: address };
+        db.Clients.push(client);
+      }
+
+      const job = {
+        JobId: nextId(db.Jobs, "JobId"),
+        ClientId: client.ClientId,
+        HandledByUserId: null,
+        ServiceTypeId: serviceTypeId,
+        Description: desc,
+        JobAddress: address,
+        Urgency: urgency,
+        Price: null,
+        RequestDate: todayISO(),
+        Status: "New"
+      };
+      db.Jobs.push(job);
+      saveDb(db);
+
+      e.target.reset();
+      showMsg("request-msg", "ok", `הפנייה התקבלה בהצלחה! מספר קריאה: #${job.JobId}. ניצור איתך קשר בהקדם.`);
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>

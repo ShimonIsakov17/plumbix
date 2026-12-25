@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbix — פאנל מנהל</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main id="app-content">
+    <section class="block">
+      <div class="container">
+        <div class="flex-between mb-1">
+          <div>
+            <h2 class="section-title">פאנל ניהול ראשי</h2>
+            <p class="section-sub" style="margin:0;">תמחור, שיבוץ עובדים, תשלומים, דוח חייבים וניהול שוטף.</p>
+          </div>
+          <a href="employee.html" class="btn btn-outline btn-sm">מעבר לקטלוג חלקים וספקים</a>
+        </div>
+
+        <div class="grid grid-4 mb-1" id="kpi-grid"></div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-jobs">קריאות ותמחור</button>
+          <button type="button" class="tab-btn" data-tab="tab-debtors">חייבים ותשלומים</button>
+          <button type="button" class="tab-btn" data-tab="tab-manage">ניהול שוטף</button>
+        </div>
+
+        <!-- Tab 1: Jobs & Pricing -->
+        <div id="tab-jobs" class="tab-panel">
+          <div class="card">
+            <div class="toolbar">
+              <select id="adm-status-filter">
+                <option value="">כל הסטטוסים</option>
+                <option value="New">חדשה</option>
+                <option value="Waiting for Parts">ממתינה לחלקים</option>
+                <option value="In Progress">בטיפול</option>
+                <option value="Completed">הושלמה</option>
+              </select>
+              <input id="adm-search" placeholder="חיפוש לקוח, תקלה או כתובת...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>לקוח</th>
+                    <th>שירות</th>
+                    <th>עובד משובץ</th>
+                    <th>דחיפות</th>
+                    <th>סטטוס</th>
+                    <th>מחיר</th>
+                    <th>שולם</th>
+                    <th>יתרה</th>
+                    <th>פעולה</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-jobs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Debtors & Payments -->
+        <div id="tab-debtors" class="tab-panel hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin:0 0 10px;color:var(--navy);">רשימת חייבים (עבודות מתומחרות)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>לקוח</th><th>טלפון</th><th>חויב</th><th>שולם</th><th>יתרה</th></tr></thead>
+                  <tbody id="debtors-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">היסטוריית תשלומים</h3>
+                <select id="pay-type-filter" style="min-width:130px;width:auto;">
+                  <option value="">כל הסוגים</option>
+                  <option value="Arrival Fee">דמי הגעה</option>
+                  <option value="Advance">מקדמה</option>
+                  <option value="Final Payment">תשלום סופי</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>קריאה</th><th>תאריך</th><th>סוג</th><th>סכום</th></tr></thead>
+                  <tbody id="payments-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Management -->
+        <div id="tab-manage" class="tab-panel hidden">
+          <div class="card">
+            <div class="sub-tabs">
+              <button type="button" class="sub-tab-btn active" data-sub="sub-clients">לקוחות</button>
+              <button type="button" class="sub-tab-btn" data-sub="sub-users">עובדים</button>
+              <button type="button" class="sub-tab-btn" data-sub="sub-services">סוגי שירות</button>
+            </div>
+
+            <!-- Clients -->
+            <div id="sub-clients" class="sub-panel">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">ניהול לקוחות</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('client-modal')">+ הוסף לקוח</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>שם</th><th>טלפון</th><th>כתובת</th><th>קריאות</th></tr></thead>
+                  <tbody id="clients-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Users -->
+            <div id="sub-users" class="sub-panel hidden">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">ניהול עובדים והרשאות</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('user-modal')">+ הוסף עובד</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>שם מלא</th><th>טלפון</th><th>אימייל</th><th>תפקיד</th></tr></thead>
+                  <tbody id="users-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Services -->
+            <div id="sub-services" class="sub-panel hidden">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">סוגי שירות (מסונכרן לדף הבית)</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('service-modal')">+ הוסף שירות</button>
+              </div>
+              <div id="svc-del-msg"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>שם שירות</th><th>תיאור</th><th>פעולה</th></tr></thead>
+                  <tbody id="services-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Admin Job Management -->
+  <div class="modal-backdrop" id="adm-job-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="adm-job-title">ניהול קריאה</h3>
+        <button type="button" class="close-btn" onclick="closeModal('adm-job-modal')">×</button>
+      </div>
+      <div id="adm-job-msg"></div>
+      <div id="adm-job-info" class="mb-1"></div>
+
+      <div class="summary-strip" id="adm-job-summary"></div>
+
+      <div class="form-row">
+        <div class="field"><label>עובד משובץ</label><select id="aj-user"></select></div>
+        <div class="field"><label>סטטוס</label>
+          <select id="aj-status">
+            <option value="New">חדשה</option>
+            <option value="Waiting for Parts">ממתינה לחלקים</option>
+            <option value="In Progress">בטיפול</option>
+            <option value="Completed">הושלמה</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>דחיפות</label>
+          <select id="aj-urgency">
+            <option value="Low">נמוכה</option>
+            <option value="Medium">בינונית</option>
+            <option value="High">גבוהה</option>
+            <option value="Urgent">דחופה</option>
+          </select>
+        </div>
+        <div class="field"><label>מחיר מוסכם (₪)</label><input id="aj-price" type="number" min="0" step="1" placeholder="טרם תומחר"></div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveAdminJob()">שמור עדכון</button>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;">
+      <h4 style="margin:0 0 8px;color:var(--navy);">תשלומים רשומים</h4>
+      <div class="table-wrap mb-1">
+        <table>
+          <thead><tr><th>תאריך</th><th>סוג</th><th>סכום</th></tr></thead>
+          <tbody id="aj-payments-body"></tbody>
+        </table>
+      </div>
+      <div class="toolbar">
+        <select id="aj-pay-type">
+          <option value="Arrival Fee">דמי הגעה</option>
+          <option value="Advance">מקדמה</option>
+          <option value="Final Payment">תשלום סופי</option>
+        </select>
+        <input id="aj-pay-amount" type="number" min="1" value="150" style="width:110px;min-width:110px;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="addPayment()">רשום תשלום</button>
+      </div>
+
+      <h4 style="margin:12px 0 6px;color:var(--navy);">חלקים משויכים</h4>
+      <div id="aj-parts-list" class="muted"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Client -->
+  <div class="modal-backdrop" id="client-modal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header"><h3>הוספת לקוח</h3><button type="button" class="close-btn" onclick="closeModal('client-modal')">×</button></div>
+      <div id="cli-msg"></div>
+      <form id="client-form">
+        <div class="form-row">
+          <div class="field"><label>שם פרטי *</label><input id="c-first" required></div>
+          <div class="field"><label>שם משפחה *</label><input id="c-last" required></div>
+        </div>
+        <div class="field"><label>טלפון *</label><input id="c-phone" required placeholder="050-1234567"></div>
+        <div class="field"><label>כתובת *</label><input id="c-address" required></div>
+        <button type="submit" class="btn btn-primary">שמור לקוח</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add User -->
+  <div class="modal-backdrop" id="user-modal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header"><h3>הוספת עובד / מנהל</h3><button type="button" class="close-btn" onclick="closeModal('user-modal')">×</button></div>
+      <div id="usr-msg"></div>
+      <form id="user-form">
+        <div class="field"><label>שם מלא *</label><input id="u-name" required></div>
+        <div class="form-row">
+          <div class="field"><label>טלפון *</label><input id="u-phone" required placeholder="050-1234567"></div>
+          <div class="field"><label>תפקיד *</label>
+            <select id="u-role"><option value="Employee">עובד</option><option value="Manager">מנהל</option></select>
+          </div>
+        </div>
+        <div class="field"><label>אימייל *</label><input id="u-email" type="email" required></div>
+        <div class="form-row">
+          <div class="field"><label>סיסמה (דמו) *</label><input id="u-pass" type="password" required minlength="6"></div>
+          <div class="field"><label>אימות סיסמה *</label><input id="u-pass2" type="password" required minlength="6"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">צור חשבון</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Service -->
+  <div class="modal-backdrop" id="service-modal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header"><h3>הוספת סוג שירות</h3><button type="button" class="close-btn" onclick="closeModal('service-modal')">×</button></div>
+      <form id="service-form">
+        <div class="field"><label>שם שירות *</label><input id="s-name" required></div>
+        <div class="field"><label>תיאור</label><textarea id="s-desc"></textarea></div>
+        <button type="submit" class="btn btn-primary">שמור שירות</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderChrome("admin");
+    const session = requireRole(["Manager"], "app-content");
+    let currentAdmJobId = null;
+
+    if (session) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        });
+      });
+
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".sub-panel").forEach(p => p.classList.add("hidden"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.sub).classList.remove("hidden");
+        });
+      });
+
+      ["adm-status-filter", "adm-search"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderJobs);
+        document.getElementById(id).addEventListener("change", renderJobs);
+      });
+      document.getElementById("pay-type-filter").addEventListener("change", renderDebtorsAndPayments);
+
+      document.getElementById("client-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("c-phone").value.trim();
+        if (!isValidPhone(phone)) { showMsg("cli-msg", "err", "טלפון ישראלי לא תקין."); return; }
+        const db = loadDb();
+        db.Clients.push({
+          ClientId: nextId(db.Clients, "ClientId"),
+          FirstName: document.getElementById("c-first").value.trim(),
+          LastName: document.getElementById("c-last").value.trim(),
+          Phone: phone,
+          Address: document.getElementById("c-address").value.trim()
+        });
+        saveDb(db);
+        e.target.reset();
+        showMsg("cli-msg", "", "");
+        closeModal("client-modal");
+        renderAll();
+      });
+
+      document.getElementById("user-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("u-phone").value.trim();
+        const email = document.getElementById("u-email").value.trim().toLowerCase();
+        const p1 = document.getElementById("u-pass").value;
+        const p2 = document.getElementById("u-pass2").value;
+        if (!isValidPhone(phone)) { showMsg("usr-msg", "err", "טלפון ישראלי לא תקין."); return; }
+        if (p1 !== p2) { showMsg("usr-msg", "err", "הסיסמאות אינן תואמות."); return; }
+        const db = loadDb();
+        if (db.Users.some(u => u.Email.toLowerCase() === email)) { showMsg("usr-msg", "err", "אימייל זה כבר קיים במערכת."); return; }
+        db.Users.push({
+          UserId: nextId(db.Users, "UserId"),
+          FullName: document.getElementById("u-name").value.trim(),
+          Phone: phone,
+          Email: email,
+          PasswordHash: "demo-" + p1,
+          Role: document.getElementById("u-role").value
+        });
+        saveDb(db);
+        e.target.reset();
+        showMsg("usr-msg", "", "");
+        closeModal("user-modal");
+        renderAll();
+      });
+
+      document.getElementById("service-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const db = loadDb();
+        db.ServiceTypes.push({
+          ServiceTypeId: nextId(db.ServiceTypes, "ServiceTypeId"),
+          Name: document.getElementById("s-name").value.trim(),
+          Description: document.getElementById("s-desc").value.trim()
+        });
+        saveDb(db);
+        e.target.reset();
+        closeModal("service-modal");
+        renderAll();
+      });
+
+      renderAll();
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderJobs();
+      renderDebtorsAndPayments();
+      renderManage();
+    }
+
+    function renderKpis() {
+      const db = loadDb();
+      const openJobs = db.Jobs.filter(j => j.Status !== "Completed").length;
+      const urgentJobs = db.Jobs.filter(j => j.Status !== "Completed" && (j.Urgency === "High" || j.Urgency === "Urgent")).length;
+      const totalCollected = db.Payments.reduce((s, p) => s + Number(p.Amount || 0), 0);
+      const totalDebt = db.Jobs.reduce((s, j) => {
+        const f = getJobFinancials(db, j);
+        return s + (f.balance !== null && f.balance > 0 ? f.balance : 0);
+      }, 0);
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi"><div class="label">קריאות פתוחות</div><div class="value">${openJobs}</div></div>
+        <div class="kpi amber"><div class="label">גבוהות / דחופות פתוחות</div><div class="value">${urgentJobs}</div></div>
+        <div class="kpi ok"><div class="label">סה"כ תקבולים</div><div class="value">${fmtMoney(totalCollected)}</div></div>
+        <div class="kpi danger"><div class="label">יתרת חוב פתוחה</div><div class="value">${fmtMoney(totalDebt)}</div></div>`;
+    }
+
+    function renderJobs() {
+      const db = loadDb();
+      const status = document.getElementById("adm-status-filter").value;
+      const q = document.getElementById("adm-search").value.trim().toLowerCase();
+
+      const rows = db.Jobs.filter(j => {
+        if (status && j.Status !== status) return false;
+        if (q) {
+          const c = db.Clients.find(x => x.ClientId === j.ClientId);
+          const hay = `${c ? c.FirstName + " " + c.LastName : ""} ${j.JobAddress} ${j.Description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => b.JobId - a.JobId);
+
+      const body = document.getElementById("adm-jobs-body");
+      body.innerHTML = rows.length ? rows.map(j => {
+        const c = db.Clients.find(x => x.ClientId === j.ClientId);
+        const s = db.ServiceTypes.find(x => x.ServiceTypeId === j.ServiceTypeId);
+        const u = db.Users.find(x => x.UserId === j.HandledByUserId);
+        const f = getJobFinancials(db, j);
+        const balTxt = f.balance === null ? "<span class='muted'>—</span>"
+          : f.balance > 0 ? `<span class="money-pos">${fmtMoney(f.balance)}</span>`
+          : `<span class="money-ok">${fmtMoney(f.balance)}</span>`;
+        return `<tr>
+          <td>#${j.JobId}</td>
+          <td><strong>${esc(c ? c.FirstName + " " + c.LastName : "")}</strong></td>
+          <td>${esc(s ? s.Name : "")}</td>
+          <td>${u ? esc(u.FullName) : "<span class='muted'>לא שובץ</span>"}</td>
+          <td>${urgencyBadge(j.Urgency)}</td>
+          <td>${statusBadge(j.Status)}</td>
+          <td>${fmtMoney(f.price)}</td>
+          <td>${fmtMoney(f.totalPaid)}</td>
+          <td>${balTxt}</td>
+          <td><button type="button" class="btn btn-primary btn-sm" onclick="openAdminJob(${j.JobId})">נהל</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="10" class="muted" style="text-align:center;">אין קריאות מתאימות.</td></tr>`;
+    }
+
+    function openAdminJob(jobId) {
+      currentAdmJobId = jobId;
+      showMsg("adm-job-msg", "", "");
+      renderAdminJobModal();
+      openModal("adm-job-modal");
+    }
+
+    function renderAdminJobModal() {
+      const db = loadDb();
+      const j = db.Jobs.find(x => x.JobId === currentAdmJobId);
+      if (!j) return;
+      const c = db.Clients.find(x => x.ClientId === j.ClientId);
+      const s = db.ServiceTypes.find(x => x.ServiceTypeId === j.ServiceTypeId);
+      const f = getJobFinancials(db, j);
+
+      document.getElementById("adm-job-title").textContent = `ניהול קריאה #${j.JobId}`;
+      document.getElementById("adm-job-info").innerHTML = `
+        <div class="alert alert-info" style="margin:0;">
+          <strong>לקוח:</strong> ${esc(c ? c.FirstName + " " + c.LastName : "")} (${esc(c ? c.Phone : "")}) |
+          <strong>שירות:</strong> ${esc(s ? s.Name : "")} |
+          <strong>כתובת:</strong> ${esc(j.JobAddress)}<br>
+          <strong>תיאור:</strong> ${esc(j.Description)}
+        </div>`;
+
+      document.getElementById("adm-job-summary").innerHTML = `
+        <div><div class="s-label">מחיר מוסכם</div><div class="s-val">${fmtMoney(f.price)}</div></div>
+        <div><div class="s-label">קיזוז דמי הגעה</div><div class="s-val">${fmtMoney(f.arrivalCredit)}</div></div>
+        <div><div class="s-label">סה"כ שולם</div><div class="s-val">${fmtMoney(f.totalPaid)}</div></div>
+        <div><div class="s-label">יתרה לתשלום</div><div class="s-val">${f.balance === null ? "—" : fmtMoney(f.balance)}</div></div>`;
+
+      document.getElementById("aj-user").innerHTML =
+        `<option value="">— ללא שיבוץ —</option>` +
+        db.Users.map(u => `<option value="${u.UserId}" ${j.HandledByUserId === u.UserId ? "selected" : ""}>${esc(u.FullName)} (${esc(ROLE_LABELS[u.Role])})</option>`).join("");
+      document.getElementById("aj-status").value = j.Status;
+      document.getElementById("aj-urgency").value = j.Urgency;
+      document.getElementById("aj-price").value = f.price === null ? "" : f.price;
+
+      const pb = document.getElementById("aj-payments-body");
+      pb.innerHTML = f.payments.length ? f.payments.map(p => `
+        <tr><td>${esc(p.PaymentDate)}</td><td>${esc(PAYMENT_TYPE_LABELS[p.PaymentType] || p.PaymentType)}</td><td><strong>${fmtMoney(p.Amount)}</strong></td></tr>`).join("")
+        : `<tr><td colspan="3" class="muted" style="text-align:center;">טרם נרשמו תשלומים.</td></tr>`;
+
+      const jps = db.JobParts.filter(jp => jp.JobId === j.JobId);
+      document.getElementById("aj-parts-list").innerHTML = jps.length
+        ? jps.map(jp => {
+            const p = db.Parts.find(x => x.PartId === jp.PartId);
+            return `• ${esc(p ? p.Name : "")} — ${jp.Quantity} ${esc(p ? p.Unit : "")} (${esc(PART_STATUS_LABELS[jp.PartStatus] || jp.PartStatus)})`;
+          }).join("<br>")
+        : "אין חלקים משויכים.";
+    }
+
+    function saveAdminJob() {
+      const db = loadDb();
+      const j = db.Jobs.find(x => x.JobId === currentAdmJobId);
+      if (!j) return;
+      const uid = document.getElementById("aj-user").value;
+      const priceRaw = document.getElementById("aj-price").value;
+      j.HandledByUserId = uid ? Number(uid) : null;
+      j.Status = document.getElementById("aj-status").value;
+      j.Urgency = document.getElementById("aj-urgency").value;
+      j.Price = priceRaw === "" ? null : Number(priceRaw);
+      saveDb(db);
+      showMsg("adm-job-msg", "ok", "הקריאה עודכנה בהצלחה.");
+      renderAdminJobModal();
+      renderAll();
+    }
+
+    function addPayment() {
+      const amount = Number(document.getElementById("aj-pay-amount").value);
+      const type = document.getElementById("aj-pay-type").value;
+      if (!amount || amount <= 0) { showMsg("adm-job-msg", "err", "הזן סכום גדול מאפס."); return; }
+      const db = loadDb();
+      db.Payments.push({
+        PaymentId: nextId(db.Payments, "PaymentId"),
+        JobId: currentAdmJobId,
+        Amount: amount,
+        PaymentDate: todayISO(),
+        PaymentType: type
+      });
+      saveDb(db);
+      showMsg("adm-job-msg", "ok", "התשלום נרשם בהצלחה.");
+      renderAdminJobModal();
+      renderAll();
+    }
+
+    function renderDebtorsAndPayments() {
+      const db = loadDb();
+      const debtors = db.Clients.map(c => {
+        const priced = db.Jobs.filter(j => j.ClientId === c.ClientId && j.Price !== null && j.Price !== undefined);
+        let billed = 0, paid = 0;
+        priced.forEach(j => {
+          const f = getJobFinancials(db, j);
+          billed += f.price;
+          paid += f.totalPaid;
+        });
+        return { c, billed, paid, owed: billed - paid };
+      }).filter(x => x.owed > 0);
+
+      document.getElementById("debtors-body").innerHTML = debtors.length ? debtors.map(d => `
+        <tr>
+          <td><strong>${esc(d.c.FirstName + " " + d.c.LastName)}</strong></td>
+          <td>${esc(d.c.Phone)}</td>
+          <td>${fmtMoney(d.billed)}</td>
+          <td>${fmtMoney(d.paid)}</td>
+          <td class="money-pos">${fmtMoney(d.owed)}</td>
+        </tr>`).join("") : `<tr><td colspan="5" class="muted" style="text-align:center;">אין יתרות חוב פתוחות.</td></tr>`;
+
+      const pFilter = document.getElementById("pay-type-filter").value;
+      const pays = db.Payments.filter(p => !pFilter || p.PaymentType === pFilter).sort((a, b) => b.PaymentId - a.PaymentId);
+      document.getElementById("payments-body").innerHTML = pays.length ? pays.map(p => `
+        <tr>
+          <td><a href="#" onclick="openAdminJob(${p.JobId});return false;">#${p.JobId}</a></td>
+          <td>${esc(p.PaymentDate)}</td>
+          <td>${esc(PAYMENT_TYPE_LABELS[p.PaymentType] || p.PaymentType)}</td>
+          <td><strong>${fmtMoney(p.Amount)}</strong></td>
+        </tr>`).join("") : `<tr><td colspan="4" class="muted" style="text-align:center;">אין תשלומים מתאימים.</td></tr>`;
+    }
+
+    function renderManage() {
+      const db = loadDb();
+      document.getElementById("clients-body").innerHTML = db.Clients.map(c => {
+        const cnt = db.Jobs.filter(j => j.ClientId === c.ClientId).length;
+        return `<tr><td>#${c.ClientId}</td><td><strong>${esc(c.FirstName + " " + c.LastName)}</strong></td><td>${esc(c.Phone)}</td><td>${esc(c.Address)}</td><td>${cnt}</td></tr>`;
+      }).join("");
+
+      document.getElementById("users-body").innerHTML = db.Users.map(u => `
+        <tr><td>#${u.UserId}</td><td><strong>${esc(u.FullName)}</strong></td><td>${esc(u.Phone)}</td><td>${esc(u.Email)}</td><td>${esc(ROLE_LABELS[u.Role] || u.Role)}</td></tr>`).join("");
+
+      document.getElementById("services-body").innerHTML = db.ServiceTypes.map(s => `
+        <tr>
+          <td>#${s.ServiceTypeId}</td>
+          <td><strong>${esc(s.Name)}</strong></td>
+          <td>${esc(s.Description || "")}</td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteService(${s.ServiceTypeId})">מחק</button></td>
+        </tr>`).join("");
+    }
+
+    function deleteService(id) {
+      const db = loadDb();
+      if (db.Jobs.some(j => j.ServiceTypeId === id)) {
+        showMsg("svc-del-msg", "err", "לא ניתן למחוק סוג שירות שמקושר לקריאות קיימות.");
+        return;
+      }
+      db.ServiceTypes = db.ServiceTypes.filter(s => s.ServiceTypeId !== id);
+      saveDb(db);
+      showMsg("svc-del-msg", "ok", "סוג השירות נמחק.");
+      renderManage();
+    }
+  </script>
+</body>
+</html>

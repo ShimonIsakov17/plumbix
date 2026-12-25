@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbix — אזור עובד</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main id="app-content">
+    <section class="block">
+      <div class="container">
+        <div class="flex-between mb-1">
+          <div>
+            <h2 class="section-title">אזור עבודה טכני</h2>
+            <p class="section-sub" style="margin:0;">ניהול קריאות שירות, עדכון סטטוס ושיוך חלקים וספקים.</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="jobs-tab">קריאות עבודה</button>
+          <button type="button" class="tab-btn" data-tab="parts-tab">חלקים וספקים</button>
+        </div>
+
+        <!-- Tab 1: Jobs -->
+        <div id="jobs-tab" class="tab-panel">
+          <div class="card">
+            <div class="toolbar">
+              <select id="emp-scope">
+                <option value="mine">המשימות שלי</option>
+                <option value="unassigned">ממתינות לשיבוץ</option>
+                <option value="all" selected>כל הקריאות</option>
+              </select>
+              <select id="emp-status-filter">
+                <option value="">כל הסטטוסים</option>
+                <option value="New">חדשה</option>
+                <option value="Waiting for Parts">ממתינה לחלקים</option>
+                <option value="In Progress">בטיפול</option>
+                <option value="Completed">הושלמה</option>
+              </select>
+              <input id="emp-search" placeholder="חיפוש לפי לקוח, כתובת או תקלה...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>לקוח וטלפון</th>
+                    <th>שירות ותקלה</th>
+                    <th>כתובת</th>
+                    <th>דחיפות</th>
+                    <th>מטופל ע"י</th>
+                    <th>סטטוס</th>
+                    <th>פעולה</th>
+                  </tr>
+                </thead>
+                <tbody id="emp-jobs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Parts & Suppliers -->
+        <div id="parts-tab" class="tab-panel hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">קטלוג חלקים</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('part-modal')">+ הוסף חלק</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>שם חלק</th><th>סוג</th><th>יחידה</th><th>ספק</th></tr></thead>
+                  <tbody id="parts-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex-between mb-1">
+                <h3 style="margin:0;color:var(--navy);">ספקים</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('supplier-modal')">+ הוסף ספק</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>שם ספק</th><th>טלפון</th></tr></thead>
+                  <tbody id="suppliers-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Job card (technical only) -->
+  <div class="modal-backdrop" id="emp-job-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="emp-job-title">כרטיס קריאה</h3>
+        <button type="button" class="close-btn" onclick="closeModal('emp-job-modal')">×</button>
+      </div>
+      <div id="emp-job-msg"></div>
+      <div id="emp-job-info" class="mb-1"></div>
+      <div class="form-row">
+        <div class="field">
+          <label for="ej-status">עדכון סטטוס</label>
+          <select id="ej-status">
+            <option value="New">חדשה</option>
+            <option value="Waiting for Parts">ממתינה לחלקים</option>
+            <option value="In Progress">בטיפול</option>
+            <option value="Completed">הושלמה</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="saveEmpJobStatus()">שמור סטטוס</button>
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
+      <h4 style="margin:0 0 8px;color:var(--navy);">חלקים משויכים לקריאה</h4>
+      <div class="table-wrap mb-1">
+        <table>
+          <thead><tr><th>חלק</th><th>כמות</th><th>ספק</th><th>סטטוס חלק</th><th></th></tr></thead>
+          <tbody id="ej-parts-body"></tbody>
+        </table>
+      </div>
+      <div class="toolbar">
+        <select id="ej-add-part"></select>
+        <input id="ej-add-qty" type="number" min="1" max="5000" value="1" style="width:90px;min-width:90px;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="addPartToJob()">שייך חלק</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Part -->
+  <div class="modal-backdrop" id="part-modal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>הוספת חלק חדש</h3>
+        <button type="button" class="close-btn" onclick="closeModal('part-modal')">×</button>
+      </div>
+      <form id="part-form">
+        <div class="field"><label>שם חלק *</label><input id="p-name" required></div>
+        <div class="form-row">
+          <div class="field"><label>סוג *</label><input id="p-type" required placeholder="צנרת / אביזרים..."></div>
+          <div class="field"><label>יחידת מידה *</label><input id="p-unit" required placeholder="יחידה / מטר"></div>
+        </div>
+        <div class="field"><label>ספק *</label><select id="p-supplier" required></select></div>
+        <button type="submit" class="btn btn-primary">שמור חלק</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Supplier -->
+  <div class="modal-backdrop" id="supplier-modal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>הוספת ספק חדש</h3>
+        <button type="button" class="close-btn" onclick="closeModal('supplier-modal')">×</button>
+      </div>
+      <div id="sup-msg"></div>
+      <form id="supplier-form">
+        <div class="field"><label>שם ספק *</label><input id="sup-name" required></div>
+        <div class="field"><label>טלפון *</label><input id="sup-phone" required placeholder="03-9999999"></div>
+        <button type="submit" class="btn btn-primary">שמור ספק</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderChrome("employee");
+    const session = requireRole(["Employee", "Manager"], "app-content");
+    let currentJobId = null;
+
+    if (session) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        });
+      });
+
+      ["emp-scope", "emp-status-filter", "emp-search"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderEmpJobs);
+        document.getElementById(id).addEventListener("change", renderEmpJobs);
+      });
+
+      document.getElementById("part-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const db = loadDb();
+        db.Parts.push({
+          PartId: nextId(db.Parts, "PartId"),
+          SupplierId: Number(document.getElementById("p-supplier").value),
+          Name: document.getElementById("p-name").value.trim(),
+          PartType: document.getElementById("p-type").value.trim(),
+          Unit: document.getElementById("p-unit").value.trim()
+        });
+        saveDb(db);
+        e.target.reset();
+        closeModal("part-modal");
+        renderPartsAndSuppliers();
+      });
+
+      document.getElementById("supplier-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("sup-phone").value.trim();
+        if (!isValidPhone(phone)) {
+          showMsg("sup-msg", "err", "טלפון ישראלי לא תקין.");
+          return;
+        }
+        const db = loadDb();
+        db.Suppliers.push({
+          SupplierId: nextId(db.Suppliers, "SupplierId"),
+          Name: document.getElementById("sup-name").value.trim(),
+          Phone: phone
+        });
+        saveDb(db);
+        e.target.reset();
+        showMsg("sup-msg", "", "");
+        closeModal("supplier-modal");
+        renderPartsAndSuppliers();
+      });
+
+      renderEmpJobs();
+      renderPartsAndSuppliers();
+    }
+
+    function renderEmpJobs() {
+      const db = loadDb();
+      const scope = document.getElementById("emp-scope").value;
+      const status = document.getElementById("emp-status-filter").value;
+      const q = document.getElementById("emp-search").value.trim().toLowerCase();
+
+      const rows = db.Jobs.filter(j => {
+        if (scope === "mine" && j.HandledByUserId !== session.UserId) return false;
+        if (scope === "unassigned" && j.HandledByUserId !== null) return false;
+        if (status && j.Status !== status) return false;
+        if (q) {
+          const client = db.Clients.find(c => c.ClientId === j.ClientId);
+          const hay = `${client ? client.FirstName + " " + client.LastName : ""} ${j.JobAddress} ${j.Description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => b.JobId - a.JobId);
+
+      const body = document.getElementById("emp-jobs-body");
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center;">לא נמצאו קריאות מתאימות.</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map(j => {
+        const c = db.Clients.find(x => x.ClientId === j.ClientId);
+        const s = db.ServiceTypes.find(x => x.ServiceTypeId === j.ServiceTypeId);
+        const u = db.Users.find(x => x.UserId === j.HandledByUserId);
+        return `<tr>
+          <td>#${j.JobId}</td>
+          <td><strong>${esc(c ? c.FirstName + " " + c.LastName : "")}</strong><div class="muted">${esc(c ? c.Phone : "")}</div></td>
+          <td><strong>${esc(s ? s.Name : "")}</strong><div class="muted">${esc(j.Description)}</div></td>
+          <td>${esc(j.JobAddress)}</td>
+          <td>${urgencyBadge(j.Urgency)}</td>
+          <td>${u ? esc(u.FullName) : "<span class='muted'>לא שובץ</span>"}</td>
+          <td>${statusBadge(j.Status)}</td>
+          <td><button type="button" class="btn btn-primary btn-sm" onclick="openEmpJob(${j.JobId})">פתח כרטיס</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function openEmpJob(jobId) {
+      currentJobId = jobId;
+      showMsg("emp-job-msg", "", "");
+      renderEmpJobModal();
+      openModal("emp-job-modal");
+    }
+
+    function renderEmpJobModal() {
+      const db = loadDb();
+      const j = db.Jobs.find(x => x.JobId === currentJobId);
+      if (!j) return;
+      const c = db.Clients.find(x => x.ClientId === j.ClientId);
+      const s = db.ServiceTypes.find(x => x.ServiceTypeId === j.ServiceTypeId);
+      document.getElementById("emp-job-title").textContent = `כרטיס קריאה #${j.JobId}`;
+      document.getElementById("emp-job-info").innerHTML = `
+        <div class="alert alert-info" style="margin:0;">
+          <strong>לקוח:</strong> ${esc(c ? c.FirstName + " " + c.LastName : "")} (${esc(c ? c.Phone : "")}) |
+          <strong>שירות:</strong> ${esc(s ? s.Name : "")} |
+          <strong>כתובת:</strong> ${esc(j.JobAddress)}<br>
+          <strong>תיאור:</strong> ${esc(j.Description)}
+        </div>`;
+      document.getElementById("ej-status").value = j.Status;
+
+      const jps = db.JobParts.filter(jp => jp.JobId === j.JobId);
+      const tbody = document.getElementById("ej-parts-body");
+      tbody.innerHTML = jps.length ? jps.map(jp => {
+        const part = db.Parts.find(p => p.PartId === jp.PartId);
+        const sup = part ? db.Suppliers.find(sp => sp.SupplierId === part.SupplierId) : null;
+        return `<tr>
+          <td>${esc(part ? part.Name : "")}</td>
+          <td>${jp.Quantity} ${esc(part ? part.Unit : "")}</td>
+          <td>${esc(sup ? sup.Name : "")}</td>
+          <td>
+            <select onchange="updateJobPartStatus(${jp.PartId}, this.value)" style="min-width:120px;">
+              ${Object.keys(PART_STATUS_LABELS).map(k => `<option value="${k}" ${jp.PartStatus === k ? "selected" : ""}>${PART_STATUS_LABELS[k]}</option>`).join("")}
+            </select>
+          </td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="removeJobPart(${jp.PartId})">הסר</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="5" class="muted" style="text-align:center;">אין חלקים משויכים לקריאה זו.</td></tr>`;
+
+      document.getElementById("ej-add-part").innerHTML = db.Parts.map(p => `<option value="${p.PartId}">${esc(p.Name)} (${esc(p.Unit)})</option>`).join("");
+    }
+
+    function saveEmpJobStatus() {
+      const db = loadDb();
+      const j = db.Jobs.find(x => x.JobId === currentJobId);
+      if (!j) return;
+      j.Status = document.getElementById("ej-status").value;
+      saveDb(db);
+      showMsg("emp-job-msg", "ok", "סטטוס הקריאה עודכן.");
+      renderEmpJobs();
+    }
+
+    function addPartToJob() {
+      const partId = Number(document.getElementById("ej-add-part").value);
+      const qty = Number(document.getElementById("ej-add-qty").value) || 1;
+      if (!partId || qty < 1) return;
+      const db = loadDb();
+      const existing = db.JobParts.find(jp => jp.JobId === currentJobId && jp.PartId === partId);
+      if (existing) existing.Quantity += qty;
+      else db.JobParts.push({ JobId: currentJobId, PartId: partId, Quantity: qty, PartStatus: "Not Ordered" });
+      saveDb(db);
+      renderEmpJobModal();
+    }
+
+    function updateJobPartStatus(partId, val) {
+      const db = loadDb();
+      const jp = db.JobParts.find(x => x.JobId === currentJobId && x.PartId === partId);
+      if (jp) { jp.PartStatus = val; saveDb(db); }
+    }
+
+    function removeJobPart(partId) {
+      const db = loadDb();
+      db.JobParts = db.JobParts.filter(x => !(x.JobId === currentJobId && x.PartId === partId));
+      saveDb(db);
+      renderEmpJobModal();
+    }
+
+    function renderPartsAndSuppliers() {
+      const db = loadDb();
+      document.getElementById("parts-body").innerHTML = db.Parts.map(p => {
+        const sup = db.Suppliers.find(s => s.SupplierId === p.SupplierId);
+        return `<tr><td><strong>${esc(p.Name)}</strong></td><td>${esc(p.PartType)}</td><td>${esc(p.Unit)}</td><td>${esc(sup ? sup.Name : "")}</td></tr>`;
+      }).join("");
+      document.getElementById("suppliers-body").innerHTML = db.Suppliers.map(s => `
+        <tr><td>#${s.SupplierId}</td><td><strong>${esc(s.Name)}</strong></td><td>${esc(s.Phone)}</td></tr>`).join("");
+      document.getElementById("p-supplier").innerHTML = db.Suppliers.map(s => `<option value="${s.SupplierId}">${esc(s.Name)}</option>`).join("");
+    }
+  </script>
+</body>
+</html>
