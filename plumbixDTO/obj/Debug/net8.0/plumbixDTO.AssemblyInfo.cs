@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("plumbixDTO")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e334b1693125624d050832e3597897af4a40da96")]
 [assembly: System.Reflection.AssemblyProductAttribute("plumbixDTO")]
 [assembly: System.Reflection.AssemblyTitleAttribute("plumbixDTO")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
