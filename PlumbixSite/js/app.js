@@ -1,6 +1,4 @@
-/* Plumbix - Mock Database (localStorage) & Shared Helpers */
-const DB_KEY = "plumbix_short_db_v1";
-const SESSION_KEY = "plumbix_short_session_v1";
+/* Plumbix - Web service calls & Shared Helpers */
 const STANDARD_CALLOUT_FEE = 150;
 const ISRAELI_PHONE_RE = /^0\d{1,2}-?\d{7}$/;
 
@@ -43,84 +41,60 @@ const ROLE_LABELS = {
   "Employee": "עובד"
 };
 
-function createInitialDb() {
-  return {
-    Users: [
-      { UserId: 1, FullName: "דן כהן", Phone: "050-1234561", Email: "dan@plumbix.co.il", PasswordHash: "demo-123456", Role: "Manager" },
-      { UserId: 2, FullName: "נועה לוי", Phone: "052-1111112", Email: "noa@plumbix.co.il", PasswordHash: "demo-123456", Role: "Employee" },
-      { UserId: 3, FullName: "יוסי מזרחי", Phone: "054-2222223", Email: "yossi@plumbix.co.il", PasswordHash: "demo-123456", Role: "Employee" }
-    ],
-    Clients: [
-      { ClientId: 1, FirstName: "אבי", LastName: "ישראלי", Phone: "050-3333331", Address: "הרצל 15, תל אביב" },
-      { ClientId: 2, FirstName: "מיכל", LastName: "אברהם", Phone: "052-4444442", Address: "ויצמן 8, רמלה" },
-      { ClientId: 3, FirstName: "רונן", LastName: "גולן", Phone: "054-5555553", Address: "הבנים 2, ראשון לציון" },
-      { ClientId: 4, FirstName: "שרה", LastName: "דוידוב", Phone: "053-6666664", Address: "העצמאות 40, חולון" }
-    ],
-    ServiceTypes: [
-      { ServiceTypeId: 1, Name: "סתימות וביוב", Description: "פתיחת סתימות בכיור, שירותים וצנרת ביוב." },
-      { ServiceTypeId: 2, Name: "נזילות וצנרת", Description: "איתור ותיקון נזילות ופיצוצי צנרת מים." },
-      { ServiceTypeId: 3, Name: "אביזרי מטבח ואמבטיה", Description: "התקנת ברזים, סיפונים, ניאגרות וכלים סניטריים." },
-      { ServiceTypeId: 4, Name: "דודי מים חמים", Description: "תיקון והתקנת דודי שמש וחשמל והחלפת פלאנג'." }
-    ],
-    Jobs: [
-      { JobId: 1, ClientId: 1, HandledByUserId: 2, ServiceTypeId: 1, Description: "סתימה רצינית בכיור המטבח", JobAddress: "הרצל 15, תל אביב", Urgency: "High", Price: 350, RequestDate: "2026-12-18", Status: "Completed" },
-      { JobId: 2, ClientId: 2, HandledByUserId: 3, ServiceTypeId: 2, Description: "רטיבות בקיר חדר האמבטיה", JobAddress: "ויצמן 8, רמלה", Urgency: "Medium", Price: 1200, RequestDate: "2026-12-20", Status: "In Progress" },
-      { JobId: 3, ClientId: 3, HandledByUserId: 2, ServiceTypeId: 3, Description: "התקנת ברז נשלף חדש במטבח", JobAddress: "הבנים 2, ראשון לציון", Urgency: "Low", Price: 250, RequestDate: "2026-12-21", Status: "Completed" },
-      { JobId: 4, ClientId: 4, HandledByUserId: 2, ServiceTypeId: 4, Description: "אין מים חמים — חשד לפלאנג' תקול", JobAddress: "העצמאות 40, חולון", Urgency: "Urgent", Price: 650, RequestDate: "2026-12-23", Status: "Waiting for Parts" },
-      { JobId: 5, ClientId: 1, HandledByUserId: null, ServiceTypeId: 1, Description: "זרימה איטית והצפה קלה במקלחת", JobAddress: "הרצל 15, תל אביב", Urgency: "Medium", Price: null, RequestDate: "2026-12-25", Status: "New" }
-    ],
-    Suppliers: [
-      { SupplierId: 1, Name: "צנרת המרכז", Phone: "03-9999991" },
-      { SupplierId: 2, Name: "סניטריה ודודים פלוס", Phone: "03-8888882" }
-    ],
-    Parts: [
-      { PartId: 1, SupplierId: 1, Name: "צינור PVC 50 מ\"מ", PartType: "צנרת", Unit: "מטר" },
-      { PartId: 2, SupplierId: 1, Name: "סיפון שרשורי לכיור", PartType: "אביזרים", Unit: "יחידה" },
-      { PartId: 3, SupplierId: 2, Name: "ברז מטבח נשלף כרום", PartType: "כלים סניטריים", Unit: "יחידה" },
-      { PartId: 4, SupplierId: 2, Name: "פלאנג' לדוד שמש", PartType: "חימום", Unit: "יחידה" }
-    ],
-    JobParts: [
-      { JobId: 2, PartId: 1, Quantity: 2, PartStatus: "Received" },
-      { JobId: 3, PartId: 3, Quantity: 1, PartStatus: "Received" },
-      { JobId: 4, PartId: 4, Quantity: 1, PartStatus: "Ordered" }
-    ],
-    Payments: [
-      { PaymentId: 1, JobId: 1, Amount: 150, PaymentDate: "2026-12-18", PaymentType: "Arrival Fee" },
-      { PaymentId: 2, JobId: 1, Amount: 200, PaymentDate: "2026-12-18", PaymentType: "Final Payment" },
-      { PaymentId: 3, JobId: 2, Amount: 150, PaymentDate: "2026-12-20", PaymentType: "Arrival Fee" },
-      { PaymentId: 4, JobId: 2, Amount: 350, PaymentDate: "2026-12-21", PaymentType: "Advance" },
-      { PaymentId: 5, JobId: 3, Amount: 250, PaymentDate: "2026-12-21", PaymentType: "Final Payment" },
-      { PaymentId: 6, JobId: 4, Amount: 150, PaymentDate: "2026-12-23", PaymentType: "Arrival Fee" }
-    ]
-  };
+/* Web service: every read and save goes through here */
+async function api(method, action, body) {
+  const options = { method };
+  if (body !== undefined) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(body);
+  }
+  let res;
+  try {
+    res = await fetch("/api/" + action, options);
+  } catch (e) {
+    throw new Error("אין חיבור לשרת. ודא ש-PlumbixWS פועל.");
+  }
+  const text = await res.text();
+  if (!res.ok) throw new Error(errorText(res.status, text));
+  return text ? JSON.parse(text) : null;
+}
+
+/* The server answers with a plain message, or with a list of validation errors */
+function errorText(status, text) {
+  if (status >= 500) return "שגיאה בשרת. נסה שוב.";
+  try {
+    const data = JSON.parse(text);
+    if (typeof data === "string") return data;
+    if (data.errors) return Object.values(data.errors).flat().join(" ");
+  } catch (e) {
+    if (text) return text;
+  }
+  if (status === 401) return "יש להתחבר מחדש.";
+  if (status === 403) return "אין לך הרשאה לפעולה זו.";
+  return "הפעולה נכשלה.";
+}
+
+/* The lists of the current page. refreshDb() reloads them, loadDb() returns them. */
+let pageData = null;
+let pageDataAction = "";
+
+async function refreshDb(action) {
+  if (action) pageDataAction = action;
+  pageData = await api("GET", pageDataAction);
 }
 
 function loadDb() {
-  try {
-    const raw = localStorage.getItem(DB_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  const init = createInitialDb();
-  saveDb(init);
-  return init;
+  return pageData;
 }
 
-function saveDb(db) {
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
+/* A new request belongs to a manager until an employee is assigned */
+function isUnassigned(db, job) {
+  const user = db.Users.find(u => u.UserId === job.HandledByUserId);
+  return !user || user.Role === "Manager";
 }
 
-function resetDb() {
-  if (!confirm("לאפס את כל נתוני הדמו למצב ההתחלתי?")) return;
-  saveDb(createInitialDb());
-  location.reload();
-}
-
-function nextId(list, key) {
-  return list.reduce((max, item) => Math.max(max, Number(item[key]) || 0), 0) + 1;
-}
-
-function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+function fmtDate(value) {
+  return String(value || "").slice(0, 10);
 }
 
 function esc(str) {
@@ -137,10 +111,6 @@ function fmtMoney(n) {
   return Number(n).toLocaleString("he-IL") + " ₪";
 }
 
-function normalizePhone(phone) {
-  return String(phone || "").replace(/\D/g, "");
-}
-
 function isValidPhone(phone) {
   return ISRAELI_PHONE_RE.test(String(phone || "").trim());
 }
@@ -153,24 +123,28 @@ function urgencyBadge(u) {
   return `<span class="badge ${URGENCY_CLASS[u] || "b-low"}">${esc(URGENCY_LABELS[u] || u)}</span>`;
 }
 
-/* Session helpers (demo client-side only) */
-function getSession() {
+/* Who is logged in. The server checks the login again on every call. */
+let currentUser = null;
+
+async function loadSession() {
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
+    currentUser = await api("GET", "Guest/GetCurrentUser");
   } catch (e) {
-    return null;
+    currentUser = null;
   }
 }
 
-function setSession(user) {
-  const safe = { UserId: user.UserId, FullName: user.FullName, Email: user.Email, Role: user.Role };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(safe));
+function getSession() {
+  return currentUser;
 }
 
-function logout() {
-  localStorage.removeItem(SESSION_KEY);
-  location.href = "index.html";
+async function logout() {
+  try {
+    await api("POST", "Guest/Logout");
+    location.href = "index.html";
+  } catch (e) {
+    alert(e.message);
+  }
 }
 
 function requireRole(allowedRoles, targetId) {
@@ -236,7 +210,6 @@ function renderChrome(activePage) {
     footer.innerHTML = `
       <div class="container">
         <span>Plumbix — שירותי אינסטלציה | א'–ה' 08:00–18:00, ו' 08:00–13:00 | דמי הגעה: ${STANDARD_CALLOUT_FEE} ₪ (מקוזזים ממחיר העבודה)</span>
-        <button type="button" onclick="resetDb()">איפוס נתוני דמו</button>
       </div>`;
   }
 }

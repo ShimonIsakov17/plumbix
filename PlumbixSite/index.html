@@ -90,20 +90,19 @@
 
   <script src="js/app.js"></script>
   <script>
-    renderChrome("home");
     document.getElementById("callout-fee").textContent = STANDARD_CALLOUT_FEE + " ₪";
 
-    function renderServices() {
-      const db = loadDb();
+    async function renderServices() {
+      const services = await api("GET", "Guest/GetServices");
       const grid = document.getElementById("services-grid");
       const sel = document.getElementById("req-service");
-      grid.innerHTML = db.ServiceTypes.map(s => `
+      grid.innerHTML = services.map(s => `
         <div class="service-card">
           <h3>${esc(s.Name)}</h3>
           <p>${esc(s.Description || "")}</p>
           <button type="button" class="btn btn-outline btn-sm" onclick="pickService(${s.ServiceTypeId})">הזמן שירות זה</button>
         </div>`).join("");
-      sel.innerHTML = db.ServiceTypes.map(s => `<option value="${s.ServiceTypeId}">${esc(s.Name)}</option>`).join("");
+      sel.innerHTML = services.map(s => `<option value="${s.ServiceTypeId}">${esc(s.Name)}</option>`).join("");
     }
 
     function pickService(id) {
@@ -112,7 +111,7 @@
       document.getElementById("req-first").focus({ preventScroll: true });
     }
 
-    document.getElementById("request-form").addEventListener("submit", (e) => {
+    document.getElementById("request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const first = document.getElementById("req-first").value.trim();
       const last = document.getElementById("req-last").value.trim();
@@ -127,34 +126,30 @@
         return;
       }
 
-      const db = loadDb();
-      const norm = normalizePhone(phone);
-      let client = db.Clients.find(c => normalizePhone(c.Phone) === norm);
-      if (!client) {
-        client = { ClientId: nextId(db.Clients, "ClientId"), FirstName: first, LastName: last, Phone: phone, Address: address };
-        db.Clients.push(client);
+      const form = e.target;
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true; // a double click must not send two requests
+      try {
+        const jobId = await api("POST", "Guest/SendRequest", {
+          FirstName: first,
+          LastName: last,
+          Phone: phone,
+          Address: address,
+          ServiceTypeId: serviceTypeId,
+          Urgency: urgency,
+          Description: desc
+        });
+        form.reset();
+        showMsg("request-msg", "ok", `הפנייה התקבלה בהצלחה! מספר קריאה: #${jobId}. ניצור איתך קשר בהקדם.`);
+      } catch (err) {
+        showMsg("request-msg", "err", err.message);
+      } finally {
+        button.disabled = false;
       }
-
-      const job = {
-        JobId: nextId(db.Jobs, "JobId"),
-        ClientId: client.ClientId,
-        HandledByUserId: null,
-        ServiceTypeId: serviceTypeId,
-        Description: desc,
-        JobAddress: address,
-        Urgency: urgency,
-        Price: null,
-        RequestDate: todayISO(),
-        Status: "New"
-      };
-      db.Jobs.push(job);
-      saveDb(db);
-
-      e.target.reset();
-      showMsg("request-msg", "ok", `הפנייה התקבלה בהצלחה! מספר קריאה: #${job.JobId}. ניצור איתך קשר בהקדם.`);
     });
 
-    renderServices();
+    loadSession().then(() => renderChrome("home"));
+    renderServices().catch(err => showMsg("request-msg", "err", err.message));
   </script>
 </body>
 </html>
