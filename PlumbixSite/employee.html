@@ -19,6 +19,7 @@
           </div>
         </div>
 
+        <div id="page-msg"></div>
         <div class="tabs">
           <button type="button" class="tab-btn active" data-tab="jobs-tab">קריאות עבודה</button>
           <button type="button" class="tab-btn" data-tab="parts-tab">חלקים וספקים</button>
@@ -143,6 +144,7 @@
         <h3>הוספת חלק חדש</h3>
         <button type="button" class="close-btn" onclick="closeModal('part-modal')">×</button>
       </div>
+      <div id="part-msg"></div>
       <form id="part-form">
         <div class="field"><label>שם חלק *</label><input id="p-name" required></div>
         <div class="form-row">
@@ -175,11 +177,17 @@
 
   <script src="js/app.js"></script>
   <script>
-    renderChrome("employee");
-    const session = requireRole(["Employee", "Manager"], "app-content");
+    let session = null;
     let currentJobId = null;
 
-    if (session) {
+    init();
+
+    async function init() {
+      await loadSession();
+      renderChrome("employee");
+      session = requireRole(["Employee", "Manager"], "app-content");
+      if (!session) return;
+
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -194,42 +202,55 @@
         document.getElementById(id).addEventListener("change", renderEmpJobs);
       });
 
-      document.getElementById("part-form").addEventListener("submit", (e) => {
+      document.getElementById("part-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const db = loadDb();
-        db.Parts.push({
-          PartId: nextId(db.Parts, "PartId"),
-          SupplierId: Number(document.getElementById("p-supplier").value),
-          Name: document.getElementById("p-name").value.trim(),
-          PartType: document.getElementById("p-type").value.trim(),
-          Unit: document.getElementById("p-unit").value.trim()
-        });
-        saveDb(db);
-        e.target.reset();
-        closeModal("part-modal");
-        renderPartsAndSuppliers();
+        const form = e.target;
+        try {
+          await api("POST", "User/AddPart", {
+            SupplierId: Number(document.getElementById("p-supplier").value),
+            Name: document.getElementById("p-name").value.trim(),
+            PartType: document.getElementById("p-type").value.trim(),
+            Unit: document.getElementById("p-unit").value.trim()
+          });
+          await refreshDb();
+          form.reset();
+          showMsg("part-msg", "", "");
+          closeModal("part-modal");
+          renderPartsAndSuppliers();
+        } catch (err) {
+          showMsg("part-msg", "err", err.message);
+        }
       });
 
-      document.getElementById("supplier-form").addEventListener("submit", (e) => {
+      document.getElementById("supplier-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const form = e.target;
         const phone = document.getElementById("sup-phone").value.trim();
         if (!isValidPhone(phone)) {
           showMsg("sup-msg", "err", "טלפון ישראלי לא תקין.");
           return;
         }
-        const db = loadDb();
-        db.Suppliers.push({
-          SupplierId: nextId(db.Suppliers, "SupplierId"),
-          Name: document.getElementById("sup-name").value.trim(),
-          Phone: phone
-        });
-        saveDb(db);
-        e.target.reset();
-        showMsg("sup-msg", "", "");
-        closeModal("supplier-modal");
-        renderPartsAndSuppliers();
+        try {
+          await api("POST", "User/AddSupplier", {
+            Name: document.getElementById("sup-name").value.trim(),
+            Phone: phone
+          });
+          await refreshDb();
+          form.reset();
+          showMsg("sup-msg", "", "");
+          closeModal("supplier-modal");
+          renderPartsAndSuppliers();
+        } catch (err) {
+          showMsg("sup-msg", "err", err.message);
+        }
       });
 
+      try {
+        await refreshDb("User/GetWorkArea");
+      } catch (err) {
+        showMsg("page-msg", "err", err.message);
+        return;
+      }
       renderEmpJobs();
       renderPartsAndSuppliers();
     }
@@ -242,7 +263,7 @@
 
       const rows = db.Jobs.filter(j => {
         if (scope === "mine" && j.HandledByUserId !== session.UserId) return false;
-        if (scope === "unassigned" && j.HandledByUserId !== null) return false;
+        if (scope === "unassigned" && !isUnassigned(db, j)) return false;
         if (status && j.Status !== status) return false;
         if (q) {
           const client = db.Clients.find(c => c.ClientId === j.ClientId);
@@ -318,39 +339,40 @@
       document.getElementById("ej-add-part").innerHTML = db.Parts.map(p => `<option value="${p.PartId}">${esc(p.Name)} (${esc(p.Unit)})</option>`).join("");
     }
 
-    function saveEmpJobStatus() {
-      const db = loadDb();
-      const j = db.Jobs.find(x => x.JobId === currentJobId);
-      if (!j) return;
-      j.Status = document.getElementById("ej-status").value;
-      saveDb(db);
-      showMsg("emp-job-msg", "ok", "סטטוס הקריאה עודכן.");
+    /* Saves a change to the open job, reloads the data and redraws. */
+    async function saveJobChange(method, action, body, okText) {
+      try {
+        await api(method, action, body);
+        await refreshDb();
+        showMsg("emp-job-msg", okText ? "ok" : "", okText);
+      } catch (err) {
+        showMsg("emp-job-msg", "err", err.message);
+      }
+      renderEmpJobModal();
       renderEmpJobs();
+    }
+
+    function saveEmpJobStatus() {
+      saveJobChange("PUT", "User/UpdateJobStatus", {
+        JobId: currentJobId,
+        Status: document.getElementById("ej-status").value
+      }, "סטטוס הקריאה עודכן.");
     }
 
     function addPartToJob() {
       const partId = Number(document.getElementById("ej-add-part").value);
       const qty = Number(document.getElementById("ej-add-qty").value) || 1;
       if (!partId || qty < 1) return;
-      const db = loadDb();
-      const existing = db.JobParts.find(jp => jp.JobId === currentJobId && jp.PartId === partId);
-      if (existing) existing.Quantity += qty;
-      else db.JobParts.push({ JobId: currentJobId, PartId: partId, Quantity: qty, PartStatus: "Not Ordered" });
-      saveDb(db);
-      renderEmpJobModal();
+      saveJobChange("POST", "User/AddJobPart", { JobId: currentJobId, PartId: partId, Quantity: qty, PartStatus: "Not Ordered" });
     }
 
     function updateJobPartStatus(partId, val) {
-      const db = loadDb();
-      const jp = db.JobParts.find(x => x.JobId === currentJobId && x.PartId === partId);
-      if (jp) { jp.PartStatus = val; saveDb(db); }
+      const jp = loadDb().JobParts.find(x => x.JobId === currentJobId && x.PartId === partId);
+      if (jp) saveJobChange("PUT", "User/UpdateJobPart", { ...jp, PartStatus: val });
     }
 
     function removeJobPart(partId) {
-      const db = loadDb();
-      db.JobParts = db.JobParts.filter(x => !(x.JobId === currentJobId && x.PartId === partId));
-      saveDb(db);
-      renderEmpJobModal();
+      saveJobChange("DELETE", `User/RemoveJobPart?jobId=${currentJobId}&partId=${partId}`);
     }
 
     function renderPartsAndSuppliers() {

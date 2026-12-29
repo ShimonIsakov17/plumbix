@@ -20,6 +20,7 @@
           <a href="employee.html" class="btn btn-outline btn-sm">מעבר לקטלוג חלקים וספקים</a>
         </div>
 
+        <div id="page-msg"></div>
         <div class="grid grid-4 mb-1" id="kpi-grid"></div>
 
         <div class="tabs">
@@ -255,6 +256,7 @@
   <div class="modal-backdrop" id="service-modal">
     <div class="modal" style="max-width:460px;">
       <div class="modal-header"><h3>הוספת סוג שירות</h3><button type="button" class="close-btn" onclick="closeModal('service-modal')">×</button></div>
+      <div id="svc-msg"></div>
       <form id="service-form">
         <div class="field"><label>שם שירות *</label><input id="s-name" required></div>
         <div class="field"><label>תיאור</label><textarea id="s-desc"></textarea></div>
@@ -267,11 +269,15 @@
 
   <script src="js/app.js"></script>
   <script>
-    renderChrome("admin");
-    const session = requireRole(["Manager"], "app-content");
     let currentAdmJobId = null;
 
-    if (session) {
+    init();
+
+    async function init() {
+      await loadSession();
+      renderChrome("admin");
+      if (!requireRole(["Manager"], "app-content")) return;
+
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -300,19 +306,12 @@
         e.preventDefault();
         const phone = document.getElementById("c-phone").value.trim();
         if (!isValidPhone(phone)) { showMsg("cli-msg", "err", "טלפון ישראלי לא תקין."); return; }
-        const db = loadDb();
-        db.Clients.push({
-          ClientId: nextId(db.Clients, "ClientId"),
+        saveForm(e.target, "cli-msg", "client-modal", "Admin/AddClient", {
           FirstName: document.getElementById("c-first").value.trim(),
           LastName: document.getElementById("c-last").value.trim(),
           Phone: phone,
           Address: document.getElementById("c-address").value.trim()
         });
-        saveDb(db);
-        e.target.reset();
-        showMsg("cli-msg", "", "");
-        closeModal("client-modal");
-        renderAll();
       });
 
       document.getElementById("user-form").addEventListener("submit", (e) => {
@@ -323,38 +322,56 @@
         const p2 = document.getElementById("u-pass2").value;
         if (!isValidPhone(phone)) { showMsg("usr-msg", "err", "טלפון ישראלי לא תקין."); return; }
         if (p1 !== p2) { showMsg("usr-msg", "err", "הסיסמאות אינן תואמות."); return; }
-        const db = loadDb();
-        if (db.Users.some(u => u.Email.toLowerCase() === email)) { showMsg("usr-msg", "err", "אימייל זה כבר קיים במערכת."); return; }
-        db.Users.push({
-          UserId: nextId(db.Users, "UserId"),
+        saveForm(e.target, "usr-msg", "user-modal", "Admin/AddUser", {
           FullName: document.getElementById("u-name").value.trim(),
           Phone: phone,
           Email: email,
-          PasswordHash: "demo-" + p1,
+          Password: p1,
           Role: document.getElementById("u-role").value
         });
-        saveDb(db);
-        e.target.reset();
-        showMsg("usr-msg", "", "");
-        closeModal("user-modal");
-        renderAll();
       });
 
       document.getElementById("service-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const db = loadDb();
-        db.ServiceTypes.push({
-          ServiceTypeId: nextId(db.ServiceTypes, "ServiceTypeId"),
+        saveForm(e.target, "svc-msg", "service-modal", "Admin/AddServiceType", {
           Name: document.getElementById("s-name").value.trim(),
           Description: document.getElementById("s-desc").value.trim()
         });
-        saveDb(db);
-        e.target.reset();
-        closeModal("service-modal");
-        renderAll();
       });
 
-      renderAll();
+      try {
+        await refreshDb("Admin/GetDashboard");
+        renderAll();
+      } catch (err) {
+        showMsg("page-msg", "err", err.message);
+      }
+    }
+
+    /* Saves one of the "add" forms. The window closes only if the server accepted it. */
+    async function saveForm(form, msgId, modalId, action, body) {
+      try {
+        await api("POST", action, body);
+        await refreshDb();
+        form.reset();
+        showMsg(msgId, "", "");
+        closeModal(modalId);
+        renderAll();
+      } catch (err) {
+        showMsg(msgId, "err", err.message);
+      }
+    }
+
+    /* Saves a change to the open job, reloads the data and redraws. */
+    async function saveJobChange(method, action, body, okText) {
+      try {
+        await api(method, action, body);
+        await refreshDb();
+        showMsg("adm-job-msg", "ok", okText);
+        renderAdminJobModal();
+        renderAll();
+      } catch (err) {
+        showMsg("adm-job-msg", "err", err.message);
+      }
     }
 
     function renderAll() {
@@ -451,7 +468,6 @@
         <div><div class="s-label">יתרה לתשלום</div><div class="s-val">${f.balance === null ? "—" : fmtMoney(f.balance)}</div></div>`;
 
       document.getElementById("aj-user").innerHTML =
-        `<option value="">— ללא שיבוץ —</option>` +
         db.Users.map(u => `<option value="${u.UserId}" ${j.HandledByUserId === u.UserId ? "selected" : ""}>${esc(u.FullName)} (${esc(ROLE_LABELS[u.Role])})</option>`).join("");
       document.getElementById("aj-status").value = j.Status;
       document.getElementById("aj-urgency").value = j.Urgency;
@@ -459,7 +475,7 @@
 
       const pb = document.getElementById("aj-payments-body");
       pb.innerHTML = f.payments.length ? f.payments.map(p => `
-        <tr><td>${esc(p.PaymentDate)}</td><td>${esc(PAYMENT_TYPE_LABELS[p.PaymentType] || p.PaymentType)}</td><td><strong>${fmtMoney(p.Amount)}</strong></td></tr>`).join("")
+        <tr><td>${fmtDate(p.PaymentDate)}</td><td>${esc(PAYMENT_TYPE_LABELS[p.PaymentType] || p.PaymentType)}</td><td><strong>${fmtMoney(p.Amount)}</strong></td></tr>`).join("")
         : `<tr><td colspan="3" class="muted" style="text-align:center;">טרם נרשמו תשלומים.</td></tr>`;
 
       const jps = db.JobParts.filter(jp => jp.JobId === j.JobId);
@@ -472,37 +488,24 @@
     }
 
     function saveAdminJob() {
-      const db = loadDb();
-      const j = db.Jobs.find(x => x.JobId === currentAdmJobId);
-      if (!j) return;
-      const uid = document.getElementById("aj-user").value;
       const priceRaw = document.getElementById("aj-price").value;
-      j.HandledByUserId = uid ? Number(uid) : null;
-      j.Status = document.getElementById("aj-status").value;
-      j.Urgency = document.getElementById("aj-urgency").value;
-      j.Price = priceRaw === "" ? null : Number(priceRaw);
-      saveDb(db);
-      showMsg("adm-job-msg", "ok", "הקריאה עודכנה בהצלחה.");
-      renderAdminJobModal();
-      renderAll();
+      saveJobChange("PUT", "Admin/UpdateJob", {
+        JobId: currentAdmJobId,
+        HandledByUserId: Number(document.getElementById("aj-user").value),
+        Status: document.getElementById("aj-status").value,
+        Urgency: document.getElementById("aj-urgency").value,
+        Price: priceRaw === "" ? null : Number(priceRaw)
+      }, "הקריאה עודכנה בהצלחה.");
     }
 
     function addPayment() {
       const amount = Number(document.getElementById("aj-pay-amount").value);
-      const type = document.getElementById("aj-pay-type").value;
       if (!amount || amount <= 0) { showMsg("adm-job-msg", "err", "הזן סכום גדול מאפס."); return; }
-      const db = loadDb();
-      db.Payments.push({
-        PaymentId: nextId(db.Payments, "PaymentId"),
+      saveJobChange("POST", "Admin/AddPayment", {
         JobId: currentAdmJobId,
         Amount: amount,
-        PaymentDate: todayISO(),
-        PaymentType: type
-      });
-      saveDb(db);
-      showMsg("adm-job-msg", "ok", "התשלום נרשם בהצלחה.");
-      renderAdminJobModal();
-      renderAll();
+        PaymentType: document.getElementById("aj-pay-type").value
+      }, "התשלום נרשם בהצלחה.");
     }
 
     function renderDebtorsAndPayments() {
@@ -532,7 +535,7 @@
       document.getElementById("payments-body").innerHTML = pays.length ? pays.map(p => `
         <tr>
           <td><a href="#" onclick="openAdminJob(${p.JobId});return false;">#${p.JobId}</a></td>
-          <td>${esc(p.PaymentDate)}</td>
+          <td>${fmtDate(p.PaymentDate)}</td>
           <td>${esc(PAYMENT_TYPE_LABELS[p.PaymentType] || p.PaymentType)}</td>
           <td><strong>${fmtMoney(p.Amount)}</strong></td>
         </tr>`).join("") : `<tr><td colspan="4" class="muted" style="text-align:center;">אין תשלומים מתאימים.</td></tr>`;
@@ -557,16 +560,15 @@
         </tr>`).join("");
     }
 
-    function deleteService(id) {
-      const db = loadDb();
-      if (db.Jobs.some(j => j.ServiceTypeId === id)) {
-        showMsg("svc-del-msg", "err", "לא ניתן למחוק סוג שירות שמקושר לקריאות קיימות.");
-        return;
+    async function deleteService(id) {
+      try {
+        await api("DELETE", "Admin/DeleteServiceType?id=" + id);
+        await refreshDb();
+        showMsg("svc-del-msg", "ok", "סוג השירות נמחק.");
+        renderManage();
+      } catch (err) {
+        showMsg("svc-del-msg", "err", err.message);
       }
-      db.ServiceTypes = db.ServiceTypes.filter(s => s.ServiceTypeId !== id);
-      saveDb(db);
-      showMsg("svc-del-msg", "ok", "סוג השירות נמחק.");
-      renderManage();
     }
   </script>
 </body>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Plumbix_project.Attributes;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Plumbix_project.ViewModels;
@@ -28,6 +29,7 @@ public class JobViewModel
     public string Urgency { get; set; } = "Medium";
 
     [Range(0, 500000, ErrorMessage = "Price cannot be negative.")]
+    [WholeNumber(ErrorMessage = "Enter whole shekels only.")]
     public decimal? Price { get; set; }
 
     [Required]

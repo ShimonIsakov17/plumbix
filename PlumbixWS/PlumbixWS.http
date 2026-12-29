@@ -1,6 +1,13 @@
 @PlumbixWS_HostAddress = http://localhost:5153
 
-GET {{PlumbixWS_HostAddress}}/weatherforecast/
+### Services shown on the home page
+GET {{PlumbixWS_HostAddress}}/api/Guest/GetServices
 Accept: application/json
+
+### Login (placeholder users get the password 123456 in Development)
+POST {{PlumbixWS_HostAddress}}/api/Guest/Login
+Content-Type: application/json
+
+{ "Email": "admin@plumbix.co.il", "Password": "123456" }
 
 ###

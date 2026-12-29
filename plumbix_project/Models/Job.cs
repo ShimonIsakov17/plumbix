@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Plumbix_project.Attributes;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Plumbix_project.Models
@@ -42,6 +43,7 @@ namespace Plumbix_project.Models
         [Range(0, 1000000, ErrorMessage = "Price must be a non-negative amount.")]
         [DataType(DataType.Currency)]
         [Display(Name = "Price")]
+        [WholeNumber(ErrorMessage = "Enter whole shekels only.")]
         public decimal? Price { get; set; }
 
         [Required(ErrorMessage = "Request date is required.")]

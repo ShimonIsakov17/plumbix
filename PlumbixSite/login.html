@@ -28,10 +28,10 @@
         </form>
 
         <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;">
-        <div class="muted">כניסה מהירה לבדיקה (דמו בצד לקוח בלבד):</div>
+        <div class="muted">כניסה מהירה לבדיקה (משתמשי דמו בלבד):</div>
         <div class="demo-btns">
-          <button type="button" class="btn btn-outline" onclick="quickLogin('noa@plumbix.co.il')">כניסה כעובדת (נועה לוי — ללא כספים)</button>
-          <button type="button" class="btn btn-navy" onclick="quickLogin('dan@plumbix.co.il')">כניסה כמנהל (דן כהן — גישה מלאה)</button>
+          <button type="button" class="btn btn-outline" onclick="quickLogin('yossi@plumbix.co.il')">כניסה כעובד (Yossi Levi — ללא כספים)</button>
+          <button type="button" class="btn btn-navy" onclick="quickLogin('admin@plumbix.co.il')">כניסה כמנהל (Shimon Isakov — גישה מלאה)</button>
         </div>
       </div>
     </div>
@@ -41,31 +41,26 @@
 
   <script src="js/app.js"></script>
   <script>
-    renderChrome("login");
-
-    function routeUser(user) {
-      setSession(user);
-      location.href = user.Role === "Manager" ? "admin.html" : "employee.html";
+    async function login(email, password) {
+      try {
+        const user = await api("POST", "Guest/Login", { Email: email, Password: password });
+        location.href = user.Role === "Manager" ? "admin.html" : "employee.html";
+      } catch (err) {
+        showMsg("login-msg", "err", err.message);
+      }
     }
 
+    // Demo only: the sample users get this password when the server runs in Development.
     function quickLogin(email) {
-      const db = loadDb();
-      const user = db.Users.find(u => u.Email.toLowerCase() === email.toLowerCase());
-      if (user) routeUser(user);
+      login(email, "123456");
     }
 
     document.getElementById("login-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const pass = document.getElementById("login-pass").value;
-      const db = loadDb();
-      const user = db.Users.find(u => u.Email.toLowerCase() === email);
-      if (!user || user.PasswordHash !== "demo-" + pass) {
-        showMsg("login-msg", "err", "אימייל או סיסמה שגויים. (במצב דמו הסיסמה למשתמשי הברירת מחדל: 123456)");
-        return;
-      }
-      routeUser(user);
+      login(document.getElementById("login-email").value.trim(), document.getElementById("login-pass").value);
     });
+
+    loadSession().then(() => renderChrome("login"));
   </script>
 </body>
 </html>
